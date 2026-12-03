@@ -7,7 +7,7 @@
 - Les images `geonature-backend-extra` et `geonature-frontend-extra` sont désormais build depuis le dépôt [GeoNature-images](https://github.com/PnX-SI/GeoNature-images)
 - Ajout des tags `main` et `develop` en plus des tags de release
 
-**🏷️ Versions**
+### 🏷️ Versions
 
 - GeoNature **2.17.6**
 - GeoNature-dashboard 1.6.1
@@ -34,7 +34,7 @@
 - Correction d'un bug dans la création du fichier `.env` (#119 par @christophe-ramet)
 - Correction de la target cypress dans le Makefile (#95 par @VincentCauchois)
 
-**🏷️ Versions**
+### 🏷️ Versions
 
 - GeoNature 2.17.4
 - UsersHub 2.4.8
@@ -95,7 +95,7 @@ cp .env.sample .env
 
 ## 2.17.1
 
-**🏷️ Versions**
+### 🏷️ Versions
 
 - GeoNature 2.17.1
 - TaxHub 2.3.1
@@ -106,7 +106,7 @@ cp .env.sample .env
 
 ## 2.17.0
 
-**🏷️ Versions**
+### 🏷️ Versions
 
 - GeoNature 2.17.0
 - TaxHub 2.3.1
@@ -117,7 +117,7 @@ cp .env.sample .env
 
 ## 2.16.4.2
 
-**🏷️ Versions**
+### 🏷️ Versions
 
 - GeoNature 2.16.4
 - TaxHub 2.2.3
@@ -128,7 +128,7 @@ cp .env.sample .env
 
 ## 2.16.4.1
 
-**🏷️ Versions**
+### 🏷️ Versions
 
 - GeoNature 2.16.4
 - TaxHub 2.2.3
@@ -139,7 +139,7 @@ cp .env.sample .env
 
 ## 2.16.4
 
-**🏷️ Versions**
+### 🏷️ Versions
 
 - GeoNature 2.16.4
 - TaxHub 2.2.3
@@ -150,7 +150,7 @@ cp .env.sample .env
 
 ## 2.16.3
 
-**🏷️ Versions**
+### 🏷️ Versions
 
 - GeoNature 2.16.3
 - TaxHub 2.2.3
@@ -161,7 +161,7 @@ cp .env.sample .env
 
 ## 2.16.2
 
-**🏷️ Versions**
+### 🏷️ Versions
 
 - GeoNature 2.16.2
 - TaxHub 2.2.2
@@ -172,7 +172,7 @@ cp .env.sample .env
 
 ## 2.16.1
 
-**🏷️ Versions**
+### 🏷️ Versions
 
 - GeoNature 2.16.1
 - TaxHub 2.2.2
@@ -183,7 +183,7 @@ cp .env.sample .env
 
 ## 2.16.0
 
-**🏷️ Versions**
+### 🏷️ Versions
 
 - GeoNature 2.16.0
 - TaxHub 2.2.2
@@ -194,7 +194,7 @@ cp .env.sample .env
 
 ## 2.15.4
 
-**🏷️ Versions**
+### 🏷️ Versions
 
 - GeoNature 2.15.4
 - TaxHub 2.1.2
@@ -213,7 +213,7 @@ cp .env.sample .env
 
 ## 2.15.3
 
-**🏷️ Versions**
+### 🏷️ Versions
 
 - GeoNature 2.15.3
 - TaxHub 2.1.2
@@ -224,7 +224,7 @@ cp .env.sample .env
 
 ## 2.15.2
 
-**🏷️ Versions**
+### 🏷️ Versions
 
 - GeoNature 2.15.2
 - TaxHub 2.1.1
@@ -235,7 +235,7 @@ cp .env.sample .env
 
 ## 2.15.0
 
-**🏷️ Versions**
+### 🏷️ Versions
 
 - GeoNature 2.15.0
 - TaxHub 2.1.0
@@ -269,7 +269,7 @@ cp .env.sample .env
 
 ## 2.14.1 (2024-05-03)
 
-**🏷️ Versions**
+### 🏷️ Versions
 
 - GeoNature 2.14.1
 - TaxHub 1.14.0
@@ -281,7 +281,7 @@ cp .env.sample .env
 
 ## 2.14.0 (2024-02-29)
 
-**🏷️ Versions**
+### 🏷️ Versions
 
 - GeoNature 2.14.0
 - TaxHub 1.13.3
@@ -293,7 +293,7 @@ cp .env.sample .env
 
 ## 2.13.4 (2023-12-15)
 
-**🏷️ Versions**
+### 🏷️ Versions
 
 - GeoNature 2.13.4
 - TaxHub 1.12.1
@@ -309,7 +309,7 @@ cp .env.sample .env
 
 ## 2.13.3 (2023-10-18)
 
-**🏷️ Versions**
+### 🏷️ Versions
 
 - GeoNature 2.13.3
 - TaxHub 1.12.1
@@ -330,7 +330,7 @@ cp .env.sample .env
 
 ## 2.13.2 (2023-09-28)
 
-**🏷️ Versions**
+### 🏷️ Versions
 
 - GeoNature 2.13.2
 - TaxHub 1.12.1
@@ -350,7 +350,7 @@ cp .env.sample .env
 
 ## 0.2.0 (2023-09-19)
 
-**🏷️ Versions**
+### 🏷️ Versions
 
 - GeoNature 2.13.1
 - TaxHub 1.12.1
@@ -395,7 +395,7 @@ Les modifications suivantes ont été apportées au fichier `docker-compose.yml`
 
 Première version fonctionnelle de GeoNature-Docker-services, permettant de déployer, avec un seul fichier `docker-compose`, GeoNature et ses 4 modules externes principaux, TaxHub, UsersHub et traefik (comme reverse proxy et pour gérer les certificats SSL, générés automatiquement pour que les applications soient accessibles en HTTPS lors de leur installation).
 
-**🏷️ Versions**
+### 🏷️ Versions
 
 - GeoNature 2.12.3
 - TaxHub 1.12.1
