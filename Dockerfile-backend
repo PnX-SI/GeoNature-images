@@ -1,27 +1,27 @@
 ARG GEONATURE_BACKEND_IMAGE="ghcr.io/pnx-si/geonature-backend:latest"
 ARG GEONATURE_BACKEND_DEV_IMAGE=${GEONATURE_BACKEND_IMAGE}-dev
 
-FROM python:3.11-bookworm AS build
+FROM python:3.13-trixie AS build
 
 ENV PIP_ROOT_USER_ACTION=ignore
 RUN --mount=type=cache,target=/root/.cache \
-    pip install --upgrade pip setuptools wheel
+    pip install --upgrade pip build
 
 
 FROM build AS build-export
 WORKDIR /build/
 COPY ./gn_module_export .
-RUN python setup.py bdist_wheel
+RUN python -m build --wheel
 
 FROM build AS build-dashboard
 WORKDIR /build/
 COPY ./gn_module_dashboard .
-RUN python setup.py bdist_wheel
+RUN python -m build --wheel
 
 FROM build AS build-monitoring
 WORKDIR /build/
 COPY ./gn_module_monitoring .
-RUN python setup.py bdist_wheel
+RUN python -m build --wheel
 
 FROM ${GEONATURE_BACKEND_IMAGE} AS base_env
 WORKDIR /dist/geonature
