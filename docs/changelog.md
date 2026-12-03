@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2.18.0
+
+### 🏷️ Versions
+
+- GeoNature **2.8.0**
+- GeoNature-dashboard **1.7.0**
+- GeoNature-export **1.8.3**
+- GeoNature-monitoring **1.4.0**
+
 ## 2.17.6
 
 ### 🚀 Nouveautés
