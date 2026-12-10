@@ -7,7 +7,7 @@ ARG GEONATURE_FRONTEND_DEV_IMAGE=${GEONATURE_FRONTEND_IMAGE}-dev
 
 FROM ${NODE_IMAGE} AS exports-node-modules
 
-WORKDIR /dist/gn_module_export
+WORKDIR /sources/gn_module_export/frontend
 
 COPY ./gn_module_export/frontend/package.json .
 COPY ./gn_module_export/frontend/package-lock.json .
@@ -17,7 +17,7 @@ RUN --mount=type=cache,target=/root/.npm \
 
 FROM ${NODE_IMAGE} AS dashboard-node-modules
 
-WORKDIR /dist/gn_module_dashboard
+WORKDIR /sources/gn_module_dashboard/frontend
 
 COPY ./gn_module_dashboard/frontend/package.json .
 COPY ./gn_module_dashboard/frontend/package-lock.json .
@@ -27,7 +27,7 @@ RUN --mount=type=cache,target=/root/.npm \
 
 FROM ${NODE_IMAGE} AS monitorings-node-modules
 
-WORKDIR /dist/gn_module_monitoring
+WORKDIR /sources/gn_module_monitoring/frontend
 
 COPY ./gn_module_monitoring/frontend/package.json .
 COPY ./gn_module_monitoring/frontend/package-lock.json .
@@ -39,15 +39,15 @@ FROM ${GEONATURE_FRONTEND_SOURCE_IMAGE} AS source
 
 WORKDIR /build/external_modules/exports
 COPY ./gn_module_export/frontend/ .
-COPY --from=exports-node-modules /dist/gn_module_export/node_modules node_modules
+COPY --from=exports-node-modules /sources/gn_module_export/frontend/node_modules node_modules
 
 WORKDIR /build/external_modules/dashboard
 COPY ./gn_module_dashboard/frontend/ .
-COPY --from=dashboard-node-modules /dist/gn_module_dashboard/node_modules node_modules
+COPY --from=dashboard-node-modules /sources/gn_module_dashboard/frontend/node_modules node_modules
 
 WORKDIR /build/external_modules/monitorings
 COPY ./gn_module_monitoring/frontend/ .
-COPY --from=monitorings-node-modules /dist/gn_module_monitoring/node_modules node_modules
+COPY --from=monitorings-node-modules /sources/gn_module_monitoring/frontend/node_modules node_modules
 
 FROM source AS build
 
@@ -60,13 +60,20 @@ COPY --from=build /build/dist /usr/share/nginx/html
 
 FROM ${GEONATURE_FRONTEND_DEV_IMAGE} AS dev
 
-COPY --from=exports-node-modules /dist/gn_module_export /dist/gn_module_export
-COPY --from=dashboard-node-modules /dist/gn_module_dashboard /dist/gn_module_dashboard
-COPY --from=monitorings-node-modules /dist/gn_module_monitoring /dist/gn_module_monitoring
+COPY --from=exports-node-modules /sources/gn_module_export/frontend/node_modules /sources/gn_module_export/frontend/node_modules
+COPY --from=dashboard-node-modules /sources/gn_module_dashboard/frontend/node_modules /sources/gn_module_dashboard/frontend/node_modules
+COPY --from=monitorings-node-modules /sources/gn_module_monitoring/frontend/node_modules /sources/gn_module_monitoring/frontend/node_modules
 
-RUN ln -s /dist/gn_module_export external_modules/exports \
-  && ln -s /dist/gn_module_dashboard external_modules/dashboard \
-  && ln -s /dist/gn_module_monitoring external_modules/monitorings
+RUN ln -s /sources/gn_module_export/frontend external_modules/exports \
+  && ln -s /sources/gn_module_dashboard/frontend external_modules/dashboard \
+  && ln -s /sources/gn_module_monitoring/frontend external_modules/monitorings
+
+# Keep node_modules from the image when the sources are mounted on /sources
+VOLUME [ \
+  "/sources/gn_module_export/frontend/node_modules", \
+  "/sources/gn_module_dashboard/frontend/node_modules", \
+  "/sources/gn_module_monitoring/frontend/node_modules" \
+]
 
 
 # target for retro-compat
