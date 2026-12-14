@@ -146,8 +146,15 @@ docker-push-backend:
 docker-push-frontend:
 	docker push ${GEONATURE_FRONTEND_EXTRA_IMAGE}
 
+docker-push-backend-dev:
+	docker push ${GEONATURE_BACKEND_EXTRA_DEV_IMAGE}
+
+docker-push-frontend-dev:
+	docker push ${GEONATURE_FRONTEND_EXTRA_DEV_IMAGE}
+
 docker: docker-backend docker-frontend
 docker-dev: docker-backend-dev docker-frontend-dev
 docker-push: docker-push-backend docker-push-frontend
+docker-push-dev: docker-push-backend-dev docker-push-frontend-dev
 
 -include Makefile.local
