@@ -44,9 +44,7 @@ RUN --mount=type=cache,target=/root/.cache \
     uv pip install \
     -e /sources/gn_module_export \
     -e /sources/gn_module_dashboard \
-    -e /sources/gn_module_monitoring \
-    watchfiles
-
+    -e /sources/gn_module_monitoring
 
 # keep this target for retro-compat
 FROM prod AS prod-extra
