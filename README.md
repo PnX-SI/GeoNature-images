@@ -23,7 +23,7 @@ Avant tout, utilisez `make docker-list-images` pour visualiser les tags des imag
 
 ### Configuration
 
-Pour paramétrer les tags des images produites, créez un fichier `make/config.mk` à partir de `make/config.mk.sample`.
+Pour paramétrer les tags des images produites, créez un fichier `config.mk` à partir de `config.mk.sample`.
 
 Il est conseillé de définir à minima `GEONATURE_IMAGE_PREFIX` pour utiliser un namespace spécifique à vos images.
 
@@ -50,7 +50,7 @@ git -C GeoNature submodule update --init --depth 1
 git -C GeoNature config remote.origin.fetch '+refs/heads/develop:refs/remotes/origin/develop'  # pour éviter les soucis avec --depth=1
 ```
 
-Pour personnaliser le tag de vos images, utilisez les paramètres `GEONATURE_IMAGE_PREFIX`, `BASE_TAG` et `EXTRA_TAG` (voir `make/config.mk.sample`).
+Pour personnaliser le tag de vos images, utilisez les paramètres `GEONATURE_IMAGE_PREFIX`, `BASE_TAG` et `EXTRA_TAG` (voir `config.mk.sample`).
 
 Pour mettre à jour l’ensemble des sous-modules sur leur dernier commit de la branche `develop`, vous pouvez exécuter :
 

@@ -1,4 +1,4 @@
--include make/*.mk
+-include *.mk
 
 # Should we build GeoNature base images? Default to true if the submodule is initialized.
 GEONATURE_BUILD_BASE ?= $(if $(wildcard GeoNature/.git),1,0)

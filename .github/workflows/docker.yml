@@ -9,7 +9,7 @@ on:
       - 'README.md'
       - 'docs/**'
       - 'Makefile'
-      - 'make/**'
+      - '*.sample'
       - '.gitignore'
       - '.github/**'
   pull_request:
