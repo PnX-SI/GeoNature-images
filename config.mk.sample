@@ -38,4 +38,4 @@ GEONATURE_IMAGE_PREFIX := my-project-geonature-
 
 # When not building base images, define here which images should be used
 # GEONATURE_UPSTREAM_IMAGE_PREFIX = ghcr.io/pnx-si/geonature-
-# UPSTREAM_TAG = latest
+UPSTREAM_TAG = 2.18.0

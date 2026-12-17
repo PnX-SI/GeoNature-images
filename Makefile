@@ -5,7 +5,6 @@ GEONATURE_BUILD_BASE ?= $(if $(wildcard GeoNature/.git),1,0)
 
 # upstream parameters are used if GEONATURE_BUILD_BASE=0
 GEONATURE_UPSTREAM_IMAGE_PREFIX ?= ghcr.io/pnx-si/geonature-
-UPSTREAM_TAG ?= latest
 
 # default image prefix
 GEONATURE_IMAGE_PREFIX ?= geonature-
@@ -15,6 +14,9 @@ GEONATURE_DEV_IMAGE_PREFIX ?= $(GEONATURE_IMAGE_PREFIX)
 ifeq ($(GEONATURE_BUILD_BASE),1)
 BASE_TAG ?= $(shell git -C GeoNature describe --tags --always --dirty)
 else
+ifndef UPSTREAM_TAG
+$(error UPSTREAM_TAG n'est pas défini)
+endif
 GEONATURE_BASE_IMAGE_PREFIX ?= ${GEONATURE_UPSTREAM_IMAGE_PREFIX}
 BASE_TAG := $(UPSTREAM_TAG)
 endif
