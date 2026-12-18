@@ -116,7 +116,7 @@ Rajouter le bloc suivant **avant** `FROM ${GEONATURE_FRONTEND_SOURCE_IMAGE} AS s
   ```docker
   FROM ${NODE_IMAGE} AS mon_module-node-modules
 
-  WORKDIR /dist/mon_module
+  WORKDIR /sources/mon_module/frontend
 
   COPY ./mon_module/frontend/package.json .
   COPY ./mon_module/frontend/package-lock.json .
@@ -129,20 +129,31 @@ Rajouter le bloc suivant **avant** `FROM ${GEONATURE_FRONTEND_SOURCE_IMAGE} AS s
 Puis rajouter après la ligne `COPY ./mon_module/frontend/ .` que vous avec ajoutez à l’étape précédente dans le stage `source` la ligne suivante :
 
   ```docker
-  COPY --from=mon_module-node-modules /dist/mon_module/node_modules node_modules
+  COPY --from=mon_module-node-modules /sources/mon_module/frontend/node_modules node_modules
   ```
 
-1. Pour pouvoir développer sur votre module avec Docker, dans le stage `dev`, rajouter la ligne suivante :
+1. Pour pouvoir développer sur votre module avec Docker, dans le stage `dev`, rajouter la ligne suivante (si votre frontend a des dépendances) :
 
   ```docker
-  COPY --from=monitorings-node-modules /dist/gn_module_monitoring /dist/gn_module_monitoring
+  COPY --from=mon_module-node-modules /sources/mon_module/frontend/node_modules /sources/mon_module/frontend/node_modules
   ```
 
-Puis mettez à jour la liste des liens symboliques dans `external_modules` :
+Mettez à jour la liste des liens symboliques dans `external_modules` :
 
   ```docker
-  RUN ln -s /dist/gn_module_export external_modules/exports \
-    && ln -s /dist/gn_module_dashboard external_modules/dashboard \
-    && ln -s /dist/gn_module_monitoring external_modules/monitorings \
-    && ln -s /dist/mon_module external_modules/module_code
+  RUN ln -s /sources/gn_module_export/frontend external_modules/exports \
+    && ln -s /sources/gn_module_dashboard/frontend external_modules/dashboard \
+    && ln -s /sources/gn_module_monitoring/frontend external_modules/monitorings \
+    && ln -s /sources/mon_module/frontend external_modules/module_code
+  ```
+
+Ajoutez son dossier `node_modules` à la liste des `VOLUME` (si votre frontend a des dépendances):
+
+  ```docker
+  VOLUME [ \
+    "/sources/gn_module_export/frontend/node_modules", \
+    "/sources/gn_module_dashboard/frontend/node_modules", \
+    "/sources/gn_module_monitoring/frontend/node_modules", \
+    "/sources/mon_module/frontend/node_modules" \
+  ]
   ```
